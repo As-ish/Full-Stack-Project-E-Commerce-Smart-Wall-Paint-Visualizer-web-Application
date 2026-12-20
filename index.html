@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Wall Paint Visualizer — PaintViz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+  <style>
+    /* ── Hero ───────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(108,99,255,0.22) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 80%, rgba(255,101,132,0.16) 0%, transparent 55%),
+        #1a1a2e;
+      padding: 110px 24px 70px;
+    }
+    .hero-content { max-width: 740px; }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 7px 22px;
+      border-radius: 50px;
+      background: rgba(108,99,255,0.18);
+      border: 1px solid rgba(108,99,255,0.35);
+      color: #b0b0ff;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 28px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 22px;
+      background: linear-gradient(135deg, #ffffff 25%, #6C63FF 65%, #FF6584 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subtitle {
+      font-size: 17px;
+      color: #9e9e9e;
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Color pills row */
+    .color-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 42px;
+      flex-wrap: wrap;
+    }
+    .color-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: default;
+    }
+    .color-pill:hover {
+      transform: scale(1.25) translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── Features ───────────────────────────── */
+    .features-section {
+      padding: 100px 40px;
+      background: #16213e;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 800;
+      margin-bottom: 56px;
+      line-height: 1.3;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #6C63FF, #FF6584);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .feature-card {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      border-color: rgba(108,99,255,0.45);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+    }
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .feature-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #f0f0f0;
+    }
+    .feature-card p {
+      color: #9e9e9e;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    /* ── How It Works ──────────────────────── */
+    .how-section {
+      padding: 90px 40px;
+      background: #1a1a2e;
+    }
+    .steps-row {
+      display: flex;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .step-card {
+      flex: 1;
+      min-width: 220px;
+      max-width: 280px;
+      text-align: center;
+      padding: 28px 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6C63FF, #FF6584);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+    .step-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step-card p {
+      color: #9e9e9e;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* ── CTA ────────────────────────────────── */
+    .cta-section {
+      padding: 100px 40px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(108,99,255,0.1) 0%, rgba(255,101,132,0.08) 100%);
+    }
+    .cta-section h2 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .cta-section p {
+      color: #9e9e9e;
+      font-size: 17px;
+      margin-bottom: 36px;
+    }
+
+    /* ── Footer ─────────────────────────────── */
+    .footer {
+      background: #0f0f1f;
+      padding: 36px 20px;
+      text-align: center;
+      color: #555;
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer a {
+      color: #6C63FF;
+    }
+
+    /* ── Responsive ─────────────────────────── */
+    @media (max-width: 768px) {
+      .hero { padding: 100px 18px 50px; }
+      .hero h1 { font-size: 34px; }
+      .hero .subtitle { font-size: 15px; }
+      .features-section, .how-section { padding: 60px 18px; }
+      .section-title { font-size: 26px; }
+      .cta-section h2 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ──────────────────────────────── -->
+  <nav class="navbar">
+    <a href="index.html" class="logo"><span>🎨</span> PaintViz</a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      <a href="signup.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🚀 Smart Color Visualization Technology</div>
+      <h1>Visualize Your Dream Room Colors</h1>
+      <p class="subtitle">Transform your walls before you paint. Try hundreds of real paint colors on a live 3D room preview, save your favorite combinations, and bring your vision to life — all in real-time.</p>
+
+      <div class="color-row">
+        <div class="color-pill" style="background:#6C63FF" title="Violet"></div>
+        <div class="color-pill" style="background:#FF6584" title="Coral Pink"></div>
+        <div class="color-pill" style="background:#43E97B" title="Mint Green"></div>
+        <div class="color-pill" style="background:#4FACFE" title="Sky Blue"></div>
+        <div class="color-pill" style="background:#F6AD55" title="Amber"></div>
+        <div class="color-pill" style="background:#ee9ca7" title="Blush"></div>
+        <div class="color-pill" style="background:#C05621" title="Terracotta"></div>
+        <div class="color-pill" style="background:#553C9A" title="Deep Purple"></div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="signup.html" class="btn btn-primary" style="font-size:16px;padding:14px 36px">🎨 Start Visualizing Free</a>
+        <a href="login.html" class="btn btn-outline" style="font-size:16px;padding:14px 36px">Login to Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ────────────────────────────── -->
+  <section class="features-section" id="features">
+    <h2 class="section-title">Why Choose <span class="gradient-text">PaintViz?</span></h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🎨</span>
+        <h3>39+ Color Palette</h3>
+        <p>Browse curated paint colors across Neutrals, Warm, Cool, Bold and Pastel categories. Plus use any custom hex color you want!</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏠</span>
+        <h3>Real-Time 3D Room Preview</h3>
+        <p>See your chosen colors applied to a 3D perspective room instantly. Click any wall directly on the canvas to paint it live!</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💾</span>
+        <h3>Save &amp; Manage Projects</h3>
+        <p>Save unlimited color combination projects to your account. View, edit, delete, or mark favourites anytime you return.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏘️</span>
+        <h3>6 Room Types</h3>
+        <p>Living Room, Bedroom, Kitchen, Bathroom, Office, and Dining Room — each with its own furniture preview and layout.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔐</span>
+        <h3>Secure Authentication</h3>
+        <p>Your account is protected with industry-standard JWT tokens and bcrypt password hashing. Your data stays safe.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📥</span>
+        <h3>Download Your Design</h3>
+        <p>Export your room design as a PNG image to share with your family, interior designer, or painter for reference.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How It Works ────────────────────────── -->
+  <section class="how-section" id="how-it-works">
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>Create Account</h4>
+        <p>Sign up for free in seconds with your name, email and a password.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>Pick Colors &amp; Room</h4>
+        <p>Choose from 39+ paint colors and select your room type to start designing.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Visualize &amp; Save</h4>
+        <p>See your colors live on the 3D room, then save or download your design.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ─────────────────────────────────── -->
+  <section class="cta-section">
+    <h2>Ready to Transform Your Space?</h2>
+    <p>Join homeowners who use PaintViz to design their dream rooms before painting.</p>
+    <a href="signup.html" class="btn btn-primary" style="font-size:17px;padding:16px 44px">🎨 Create Free Account</a>
+  </section>
+
+  <!-- ── Footer ──────────────────────────────── -->
+  <footer class="footer">
+    <p>&copy; 2024 Smart Wall Paint Visualizer — <a href="index.html">PaintViz</a>. All rights reserved.</p>
+    <p style="margin-top:8px">Built with ❤️ using HTML, CSS, JavaScript &amp; Node.js + MongoDB</p>
+  </footer>
+
+</body>
+</html>

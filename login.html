@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — PaintViz</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="icon">🎨</div>
+          <h1>PaintViz</h1>
+          <p>Smart Wall Paint Visualizer</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="window.location.href='login.html'">Login</button>
+          <button class="auth-tab" onclick="window.location.href='signup.html'">Sign Up</button>
+        </div>
+
+        <div class="error-msg" id="errorMsg">❌ <span id="errorText"></span></div>
+        <div class="success-msg" id="successMsg">✅ <span id="successText"></span></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label>Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon">📧</span>
+              <input type="email" class="form-control" id="email" placeholder="Enter your email" required autocomplete="email">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+              <button type="button" class="toggle-pwd" onclick="togglePwd('password', this)">👁️</button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" id="remember"> Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-auth" id="loginBtn">
+            <span>Login</span>
+          </button>
+        </form>
+
+        <div class="auth-divider">or</div>
+        <p style="text-align:center;font-size:13px;color:#9e9e9e">
+          Don't have an account? <a href="signup.html" style="color:#6C63FF;font-weight:600">Sign up free →</a>
+        </p>
+        <p style="text-align:center;margin-top:16px"><a href="index.html" style="color:#666;font-size:13px">← Back to Home</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (localStorage.getItem('token')) {
+      window.location.href = 'dashboard.html';
+    }
+
+    function togglePwd(id, btn) {
+      const input = document.getElementById(id);
+      input.type = input.type === 'password' ? 'text' : 'password';
+      btn.textContent = input.type === 'password' ? '👁️' : '🙈';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader"></span> Logging in...';
+      hideMessages();
+
+      const result = await API.login(email, password);
+
+      if (result.success) {
+        localStorage.setItem('token', result.data.token);
+        localStorage.setItem('user', JSON.stringify(result.data));
+        showSuccess(result.message || 'Login successful!');
+        showToast('Welcome back! 🎨', 'success');
+        setTimeout(() => window.location.href = 'dashboard.html', 1200);
+      } else {
+        showError(result.message);
+        btn.disabled = false;
+        btn.innerHTML = '<span>Login</span>';
+      }
+    });
+
+    function hideMessages() {
+      document.getElementById('errorMsg').classList.remove('show');
+      document.getElementById('successMsg').classList.remove('show');
+    }
+    function showError(msg) {
+      document.getElementById('errorText').textContent = msg;
+      document.getElementById('errorMsg').classList.add('show');
+    }
+    function showSuccess(msg) {
+      document.getElementById('successText').textContent = msg;
+      document.getElementById('successMsg').classList.add('show');
+    }
+    function showToast(msg, type='info') {
+      const c = document.getElementById('toastContainer');
+      const t = document.createElement('div');
+      t.className = `toast ${type}`;
+      t.textContent = msg;
+      c.appendChild(t);
+      setTimeout(() => t.remove(), 3000);
+    }
+  </script>
+</body>
+</html>

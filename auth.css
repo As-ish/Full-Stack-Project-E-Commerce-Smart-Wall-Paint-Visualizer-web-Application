@@ -1,0 +1,152 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.auth-page::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  border-radius: 50%;
+}
+.auth-page::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,101,132,0.1) 0%, transparent 70%);
+  bottom: -100px; left: -100px;
+  border-radius: 50%;
+}
+
+.auth-container {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 440px;
+}
+
+.auth-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  padding: 44px 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 10px;
+}
+.auth-logo .icon { font-size: 50px; }
+.auth-logo h1 {
+  font-size: 26px; font-weight: 700; margin-top: 10px;
+  background: linear-gradient(135deg, #6C63FF, #FF6584);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.auth-logo p { color: #9e9e9e; font-size: 14px; margin-top: 6px; }
+
+.auth-tabs {
+  display: flex; margin: 24px 0 28px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50px; padding: 4px;
+}
+.auth-tab {
+  flex: 1; padding: 10px;
+  text-align: center; cursor: pointer;
+  border-radius: 50px; font-weight: 600; font-size: 14px;
+  color: #9e9e9e; transition: all 0.3s;
+  border: none; background: none;
+}
+.auth-tab.active {
+  background: linear-gradient(135deg, #6C63FF, #FF6584);
+  color: white;
+}
+
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; font-size: 13px; font-weight: 600;
+  color: #c0c0c0; margin-bottom: 8px;
+}
+.input-wrap {
+  position: relative; display: flex; align-items: center;
+}
+.input-icon {
+  position: absolute; left: 14px; font-size: 18px; color: #6C63FF;
+}
+.form-control {
+  width: 100%;
+  padding: 13px 14px 13px 44px;
+  background: rgba(255,255,255,0.07);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  color: #fff; font-size: 14px;
+  transition: all 0.3s;
+  outline: none;
+}
+.form-control:focus {
+  border-color: #6C63FF;
+  background: rgba(108,99,255,0.1);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+}
+.form-control::placeholder { color: #666; }
+.toggle-pwd {
+  position: absolute; right: 14px;
+  background: none; border: none; cursor: pointer;
+  font-size: 18px; color: #9e9e9e;
+}
+
+.form-options {
+  display: flex; justify-content: space-between; align-items: center;
+  margin: -6px 0 20px;
+}
+.remember-me { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #9e9e9e; cursor: pointer; }
+.remember-me input { accent-color: #6C63FF; }
+.forgot-link { font-size: 13px; color: #6C63FF; }
+
+.btn-auth {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #6C63FF, #FF6584);
+  border: none; border-radius: 12px;
+  color: white; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all 0.3s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  letter-spacing: 0.5px;
+}
+.btn-auth:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(108,99,255,0.4); }
+.btn-auth:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+.auth-divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 22px 0; color: #666; font-size: 13px;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.1);
+}
+
+.error-msg {
+  background: rgba(255,101,132,0.15);
+  border: 1px solid rgba(255,101,132,0.3);
+  color: #ff8fa3;
+  padding: 10px 14px; border-radius: 10px;
+  font-size: 13px; margin-bottom: 16px;
+  display: none;
+}
+.error-msg.show { display: block; }
+
+.success-msg {
+  background: rgba(67,233,123,0.15);
+  border: 1px solid rgba(67,233,123,0.3);
+  color: #43e97b;
+  padding: 10px 14px; border-radius: 10px;
+  font-size: 13px; margin-bottom: 16px;
+  display: none;
+}
+.success-msg.show { display: block; }
